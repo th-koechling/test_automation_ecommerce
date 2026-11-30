@@ -1,0 +1,52 @@
+import { type Locator, type Page, expect } from "@playwright/test";
+
+export class MainPage {
+  readonly page: Page;
+  readonly validUser: string = "testuser";
+  readonly validPass: string = "Test@123";
+  readonly userField: Locator;
+  readonly passField: Locator;
+  readonly loginButton: Locator;
+  readonly accountButton: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.userField = page
+      .locator("input")
+      .and(page.locator('[id="login-username"]'));
+    this.passField = page
+      .locator("input")
+      .and(page.locator('[id="login-password"]'));
+    this.loginButton = page
+      .getByRole("button")
+      .and(page.locator('[id="login-btn"]'));
+    /* alternative locators for the login button: */
+    //await page.getByRole("button", { name: "Login" }).click();
+    //await page.getByRole("link", { name: "Log in" }).click();
+    this.accountButton = page
+      .getByRole("button")
+      .and(page.locator('[id="account-btn"]'));
+  }
+
+  async navigate() {
+    await this.page.goto("/");
+    const selectButton = this.page.getByRole("link", {
+      name: "Practice",
+      exact: true,
+    });
+    await selectButton.hover();
+    this.page.getByRole("link", { name: "Dummy E-commerce Website" }).click();
+    await expect(this.page).toHaveURL("https://sqatools.in/dummy-ecommerce-website/");
+  }
+
+  async navigateToLogin() {
+    await this.page.getByRole("button", { name: "Login" }).click();
+    // works, too: await page.locator('#account-btn').click();
+    // works, too: await page.getByRole('button').locator('[id="account-btn"]:scope').click();
+    // works, too: await page.getByRole('button').and(page.locator('[id="account-btn"]')).click();
+    await this.page.getByRole("link", { name: "Log in" }).click();
+    // works, too but not good practice: await page.getByTestId('menu-login').click();
+  }
+}
+
+export default MainPage;

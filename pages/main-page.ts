@@ -3,6 +3,7 @@ import { type Locator, type Page, expect } from "@playwright/test";
 export class MainPage {
   readonly page: Page;
   readonly validUser: string = "testuser";
+	readonly invalidUser: string = "invaliduser";
   readonly lockedUser: string = "lockeduser";
   readonly validPass: string = "Test@123";
   readonly invalidPass: string = "Test@badpass";
@@ -46,7 +47,9 @@ export class MainPage {
       exact: true,
     });
     await selectButton.hover();
-    this.page.getByRole("link", { name: "Dummy E-commerce Website" }).click();
+    await this.page
+      .getByRole("link", { name: "Dummy E-commerce Website" })
+      .click();
     await expect(this.page).toHaveURL(
       "https://sqatools.in/dummy-ecommerce-website/",
     );

@@ -5,7 +5,7 @@ let mainPage: MainPage;
 
 test.beforeEach(async ({ page }) => {
   mainPage = new MainPage(page);
-  mainPage.navigate();
+  await mainPage.navigate();
 });
 
 test("has title", async ({ page }) => {
@@ -31,27 +31,45 @@ test("login with valid credentials", async ({ page }) => {
 });
 
 test("login with locked user name and valid pass", async () => {
+	// actions
   await mainPage.navigateToLogin();
   await mainPage.userField.fill(mainPage.lockedUser);
   await mainPage.passField.fill(mainPage.validPass);
   await mainPage.loginButton.click();
   // assertion
-  await expect(mainPage.loginErr).toHaveText(
-    mainPage.lockedUserErrorMsg
-  );
+  await expect(mainPage.loginErr).toHaveText(mainPage.lockedUserErrorMsg);
 });
 
-// TODO: login with locked user + invalid pass
 test("login with locked user and invalid pass", async () => {
+	// act:
   await mainPage.navigateToLogin();
   await mainPage.userField.fill(mainPage.lockedUser);
   await mainPage.passField.fill(mainPage.invalidPass);
   await mainPage.loginButton.click();
-  await expect(mainPage.loginErr).toHaveText(
-    mainPage.badCredentialsErrorMsg
-  )
+	// assert:
+  await expect(mainPage.loginErr).toHaveText(mainPage.badCredentialsErrorMsg);
 });
 
-// TODO: login with valid user + invalid pass
-// TODO: login with invalid user + valid pass
-// TODO: login with invalid user + invalid pass
+test("login with valid user and invalid pass", async () => {
+  await mainPage.navigateToLogin();
+  await mainPage.userField.fill(mainPage.validUser);
+  await mainPage.passField.fill(mainPage.invalidPass);
+  await mainPage.loginButton.click();
+  await expect(mainPage.loginErr).toHaveText(mainPage.badCredentialsErrorMsg);
+});
+
+test("login with invalid user and invalid pass", async () => {
+	await mainPage.navigateToLogin();
+  await mainPage.userField.fill(mainPage.invalidUser);
+  await mainPage.passField.fill(mainPage.invalidPass);
+  await mainPage.loginButton.click();
+  await expect(mainPage.loginErr).toHaveText(mainPage.badCredentialsErrorMsg);
+});
+
+test("login with invalid user and valid pass", async () => {
+  await mainPage.navigateToLogin();
+  await mainPage.userField.fill(mainPage.invalidUser);
+  await mainPage.passField.fill(mainPage.validPass);
+  await mainPage.loginButton.click();
+  await expect(mainPage.loginErr).toHaveText(mainPage.badCredentialsErrorMsg);
+});

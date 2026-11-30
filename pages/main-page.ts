@@ -3,11 +3,17 @@ import { type Locator, type Page, expect } from "@playwright/test";
 export class MainPage {
   readonly page: Page;
   readonly validUser: string = "testuser";
+  readonly lockedUser: string = "lockeduser";
   readonly validPass: string = "Test@123";
+  readonly invalidPass: string = "Test@badpass";
+  readonly badCredentialsErrorMsg: string = "Invalid username or password.";
+  readonly lockedUserErrorMsg: string =
+    "This account is locked. Please contact support.";
   readonly userField: Locator;
   readonly passField: Locator;
   readonly loginButton: Locator;
   readonly accountButton: Locator;
+  readonly loginErr: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -26,6 +32,11 @@ export class MainPage {
     this.accountButton = page
       .getByRole("button")
       .and(page.locator('[id="account-btn"]'));
+    this.loginErr = page
+      .locator("form")
+      .and(page.locator('[id="login-form"]'))
+      .locator("div")
+      .and(page.locator('[id="login-error"]'));
   }
 
   async navigate() {
@@ -36,7 +47,9 @@ export class MainPage {
     });
     await selectButton.hover();
     this.page.getByRole("link", { name: "Dummy E-commerce Website" }).click();
-    await expect(this.page).toHaveURL("https://sqatools.in/dummy-ecommerce-website/");
+    await expect(this.page).toHaveURL(
+      "https://sqatools.in/dummy-ecommerce-website/",
+    );
   }
 
   async navigateToLogin() {

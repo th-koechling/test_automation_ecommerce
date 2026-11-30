@@ -29,3 +29,29 @@ test("login with valid credentials", async ({ page }) => {
   await expect(page.locator("span", { hasText: "Hi, Test" })).toBeVisible();
   await expect(mainPage.accountButton).toHaveText(/Hi, Test/);
 });
+
+test("login with locked user name and valid pass", async () => {
+  await mainPage.navigateToLogin();
+  await mainPage.userField.fill(mainPage.lockedUser);
+  await mainPage.passField.fill(mainPage.validPass);
+  await mainPage.loginButton.click();
+  // assertion
+  await expect(mainPage.loginErr).toHaveText(
+    mainPage.lockedUserErrorMsg
+  );
+});
+
+// TODO: login with locked user + invalid pass
+test("login with locked user and invalid pass", async () => {
+  await mainPage.navigateToLogin();
+  await mainPage.userField.fill(mainPage.lockedUser);
+  await mainPage.passField.fill(mainPage.invalidPass);
+  await mainPage.loginButton.click();
+  await expect(mainPage.loginErr).toHaveText(
+    mainPage.badCredentialsErrorMsg
+  )
+});
+
+// TODO: login with valid user + invalid pass
+// TODO: login with invalid user + valid pass
+// TODO: login with invalid user + invalid pass

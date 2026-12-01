@@ -3,11 +3,15 @@ import { type Locator, type Page, expect } from "@playwright/test";
 export class MainPage {
   readonly page: Page;
   readonly validUser: string = "testuser";
-	readonly invalidUser: string = "invaliduser";
+  readonly invalidUser: string = "invaliduser";
   readonly lockedUser: string = "lockeduser";
   readonly validPass: string = "Test@123";
   readonly invalidPass: string = "Test@badpass";
   readonly badCredentialsErrorMsg: string = "Invalid username or password.";
+  readonly missingCredentialsErrorMsg: string =
+    "Username and password are required.";
+  readonly missingUserErrorMsg: string = "Username is required.";
+  readonly missingPassErrorMsg: string = "Password is required.";
   readonly lockedUserErrorMsg: string =
     "This account is locked. Please contact support.";
   readonly userField: Locator;
@@ -62,6 +66,12 @@ export class MainPage {
     // works, too: await page.getByRole('button').and(page.locator('[id="account-btn"]')).click();
     await this.page.getByRole("link", { name: "Log in" }).click();
     // works, too but not good practice: await page.getByTestId('menu-login').click();
+  }
+
+  async loginValid() {
+    await this.userField.fill(this.validUser); 
+    await this.passField.fill(this.validPass);
+    await this.loginButton.click();
   }
 }
 

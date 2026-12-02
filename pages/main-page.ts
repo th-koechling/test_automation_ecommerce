@@ -16,8 +16,9 @@ export class MainPage {
     "This account is locked. Please contact support.";
   readonly userField: Locator;
   readonly passField: Locator;
-  readonly loginButton: Locator;
   readonly accountButton: Locator;
+  readonly loginButton: Locator;
+  readonly logoutButton: Locator;
   readonly loginErr: Locator;
 
   constructor(page: Page) {
@@ -28,15 +29,18 @@ export class MainPage {
     this.passField = page
       .locator("input")
       .and(page.locator('[id="login-password"]'));
+    this.accountButton = page
+      .getByRole("button")
+      .and(page.locator('[id="account-btn"]'));
     this.loginButton = page
       .getByRole("button")
       .and(page.locator('[id="login-btn"]'));
     /* alternative locators for the login button: */
     //await page.getByRole("button", { name: "Login" }).click();
     //await page.getByRole("link", { name: "Log in" }).click();
-    this.accountButton = page
+    this.logoutButton = page
       .getByRole("button")
-      .and(page.locator('[id="account-btn"]'));
+      .and(page.locator('[id="logout-btn"]'));
     this.loginErr = page
       .locator("form")
       .and(page.locator('[id="login-form"]'))
@@ -69,7 +73,7 @@ export class MainPage {
   }
 
   async loginValid() {
-    await this.userField.fill(this.validUser); 
+    await this.userField.fill(this.validUser);
     await this.passField.fill(this.validPass);
     await this.loginButton.click();
   }
